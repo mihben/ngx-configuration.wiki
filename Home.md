@@ -1,1 +1,7 @@
-Welcome to the ngx-configuration wiki!
+# API Documentation
+
+## Table of content
+- References
+  - [Configuration](/Configuration.md)
+  - [Options](/Options.md)
+- [Tutorials](/Tutorials.md)
