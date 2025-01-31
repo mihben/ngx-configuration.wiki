@@ -4,4 +4,6 @@
   - [Types](https://github.com/mihben/ngx-configuration/wiki/Configuration#types)
 - [Options](https://github.com/mihben/ngx-configuration/wiki/Options)
 - [Tutorials](https://github.com/mihben/ngx-configuration/wiki/Tutorials)
-  - 
+  - [Basic Usage](https://github.com/mihben/ngx-configuration/wiki/Tutorials#basic-usage)
+  - [Bind to Configuration Section](https://github.com/mihben/ngx-configuration/wiki/Tutorials#bind-to-configuration-section)
+  - [Usage](https://github.com/mihben/ngx-configuration/wiki/Tutorials#usage)
