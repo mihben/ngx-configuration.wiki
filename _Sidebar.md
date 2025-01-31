@@ -2,8 +2,14 @@
   - [Providers](https://github.com/mihben/ngx-configuration/wiki/Configuration#providers)
   - [Services](https://github.com/mihben/ngx-configuration/wiki/Configuration#services)
   - [Types](https://github.com/mihben/ngx-configuration/wiki/Configuration#types)
+  
 - [Options](https://github.com/mihben/ngx-configuration/wiki/Options)
+  - [Providers](https://github.com/mihben/ngx-configuration/wiki/Options#providers)
+  - [Services](https://github.com/mihben/ngx-configuration/wiki/Options#services)
+  - [Type](https://github.com/mihben/ngx-configuration/wiki/Options#type)
+  - [Validators](https://github.com/mihben/ngx-configuration/wiki/Options#validators)
+  
 - [Tutorials](https://github.com/mihben/ngx-configuration/wiki/Tutorials)
-  - [Basic Usage](https://github.com/mihben/ngx-configuration/wiki/Tutorials#basic-usage)
+  - [Basic Registration](https://github.com/mihben/ngx-configuration/wiki/Tutorials#basic-usage)
   - [Bind to Configuration Section](https://github.com/mihben/ngx-configuration/wiki/Tutorials#bind-to-configuration-section)
   - [Usage](https://github.com/mihben/ngx-configuration/wiki/Tutorials#usage)
