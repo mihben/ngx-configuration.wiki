@@ -1,22 +1,7 @@
 
 # Tutorials
-Content of the refered files can be seen in [References](##References) section.
-
-## Configurations
-### Basic Usage
-Add `appsettings.json` as configuration source.
-
-`app.config.ts`:
-```ts
-providers: [
-    ...
-    provideConfiguration(builder => builder.registerJson('appsettings.json'))
-    ...
-]
-```
-
-### Multiple Environments (Static)
-Add `appsettings.json` as mandatory configuration and add `appsettings.development.json` as optional configuration source.
+## Basic Usage
+Add [`appsettings.json`](https://github.com/mihben/ngx-configuration/blob/develop/src/projects/ngx-configuration-sample/public/appsettings.json) as mandatory configuration and add [`appsettings.development.json`](https://github.com/mihben/ngx-configuration/blob/develop/src/projects/ngx-configuration-sample/public/appsettings.development.json) as optional configuration source.
 
 `app.config.ts`:
 ```ts
@@ -30,83 +15,9 @@ providers: [
 ]
 ```
 
+## Bind to Configuration Section
+Bind [`BackendOptions`](https://github.com/mihben/ngx-configuration/blob/develop/src/projects/ngx-configuration-sample/src/app/sample-options.ts) options to [`Backend`](https://github.com/mihben/ngx-configuration/blob/develop/src/projects/ngx-configuration-sample/public/appsettings.json) configuration section.
 
-### Multiple Environments (Dynamic)
-Add `appsettings.json` as mandatory configuration and add `appsettings.development.json` as optional configuration source. The environment is defined in the `environment.ts`.
-
-`app.config.ts`:
-```ts
-providers: [
-    ...
-    provideConfiguration(builder => defaultConfiguation(builder, environment.environment))
-    ...
-]
-```
-
-### Usage
-Get configuration value.
-```ts
-...
-private readonly baseAddress: string;
-private readonly path: string;
-
-constructor(private readonly configuration: Configuration) {
-    this.baseAddress = configuration.get('Backend.BaseAddress');
-    this.path = configuration.get('Backend.Path');
-}
-```
-
-## Options
-### Basic Registration
-Register `BackendOptions` options and fill the values from configuration.
-
-`app.config.ts`:
-```ts
-{
-    providers: [
-        ...
-        provideConfiguration(builder => defaultConfiguation(builder, environment.environment)),
-        provideOptions<BackendOptions>(builder => builder.configure((options, configuration) => {
-            options.baseAddress = configuration.get('Backend.BaseAddress');
-            options.path = configuration.get('Backend.Path');
-        }))
-    ]
-}
-```
-
-
-### Bind to Configuration Section
-Bind `BackendOptions` options to `Backend` configuration section.
-
-`app.config.ts`:
-```ts
-{
-    providers: [
-        ...
-        provideConfiguration(builder => defaultConfiguation(builder, environment.environment)),
-        provideOptions<BackendOptions>(builder => builder.bind('Backend'))
-    ]
-}
-```
-
-### Validate
-Validate the configuration.
-`app.config.ts`:
-```ts
-{
-    providers: [
-        ...
-        provideConfiguration(builder => defaultConfiguation(builder, environment.environment)),
-        provideOptions<BackendOptions>(builder => builder.bind('Backend').Validate(options => {
-            if (!options.baseAddress) return ValidationResult.invalid('Base Address is mandatory!')
-
-            return ValidationResult.valid();
-        }))
-    ]
-}
-```
-
-### Use Validation Decorators
 `app.config.ts`:
 ```ts
 {
@@ -118,8 +29,8 @@ Validate the configuration.
 }
 ```
 
-### Usage
-Use an earlier registered options.
+## Usage
+Use a registered options.
 
 ```ts
 ...
@@ -130,49 +41,4 @@ get() {
         .subscribe();
 }
 ...
-```
-
-## References
-`environment.ts`:
-```ts
-const environment = {
-    environment: ''
-}
-```
-
-`environment.development.ts`:
-```ts
-const environment = {
-    environment: 'development'
-}
-```
-
-`appsettings.json`:
-```json
-{
-    "Backend": {
-        "BaseAddress": "https://backend.server/",
-        "Path": "api/"
-    }
-}
-```
-
-`appsettings.development.json`:
-```json
-{
-    "Backend": {
-        "BaseAddress": "http://localhost:5000/'
-    }
-}
-```
-
-`BackendOptions`:
-```ts
-export class BackendOptions {
-    @required()
-    @baseAddress()
-    baseAddress: string;
-    @required()
-    path: string;
-}
 ```
