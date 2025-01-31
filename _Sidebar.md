@@ -1,8 +1,7 @@
-- References
-    - [Configuration](https://github.com/mihben/ngx-configuration/wiki/Configuration)
-      - [Providers](https://github.com/mihben/ngx-configuration/wiki/Configuration#providers)
-      - [Services](https://github.com/mihben/ngx-configuration/wiki/Configuration#services)
-      - [Types](https://github.com/mihben/ngx-configuration/wiki/Configuration#types)
-    - [Options](https://github.com/mihben/ngx-configuration/wiki/Options)
+- [Configuration](https://github.com/mihben/ngx-configuration/wiki/Configuration)
+  - [Providers](https://github.com/mihben/ngx-configuration/wiki/Configuration#providers)
+  - [Services](https://github.com/mihben/ngx-configuration/wiki/Configuration#services)
+  - [Types](https://github.com/mihben/ngx-configuration/wiki/Configuration#types)
+- [Options](https://github.com/mihben/ngx-configuration/wiki/Options)
 - [Tutorials](https://github.com/mihben/ngx-configuration/wiki/Tutorials)
   - 
