@@ -1,14 +1,14 @@
 # Providers
-## providerOptions<TOptions>(new () => TOptions, (IOptionsConfigurator<TOptions>) => IOptionsConfigurator<TOptions>)
+## providerOptions<TOptions>(new () => TOptions, ([IOptionsConfigurator<TOptions>](#ioptionsconfigurator)) => [IOptionsConfigurator<TOptions>](#ioptionsconfigurator))
 Registrate the given type as options.
 
 **Parameters**:
 
-| Parameter | Type                                                               | Description                           |
-| --------- | ------------------------------------------------------------------ | ------------------------------------- |
-| TOptions  | extends object                                                     | Type of the options object.           |
-| type      | TOptions                                                           | Provide a new instance of TOptions.   |
-| build     | (IOptionsConfigurator<TOptions>) => IOptionsConfigurator<TOptions> | Options configurator lambda function. |
+| Parameter | Type                                                                                                                 | Description                           |
+| --------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| TOptions  | extends object                                                                                                       | Type of the options object.           |
+| type      | TOptions                                                                                                             | Provide a new instance of TOptions.   |
+| build     | ([IOptionsConfigurator<TOptions>](#ioptionsconfigurator)) => [IOptionsConfigurator<TOptions>](#ioptionsconfigurator) | Options configurator lambda function. |
 
 **Result**: Provider[]
 
@@ -22,11 +22,11 @@ Configure the value of the TOptions instance.
 
 **Parameters**:
 
-| Parameter  | Type                              | Description                                        |
-| ---------- | --------------------------------- | -------------------------------------------------- |
-| configurer | (TOptions, Configuration) => void | Lambda function for configuring the given options. |
+| Parameter  | Type                                                                                                              | Description                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| configurer | (TOptions, [Configuration](https://github.com/mihben/ngx-configuration/wiki/Configuration#configuration)) => void | Lambda function for configuring the given options. |
 
-**Result**: IOptionsConfigurator<TOptions>
+**Result**: [IOptionsConfigurator<TOptions>](#ioptionsconfigurator)
 
 #### bind()
 Bind the options to a specified configuration section.
@@ -37,24 +37,24 @@ Bind the options to a specified configuration section.
 | --------- | ------ | ---------------------------------- |
 | section   | string | Name of the configuration section. |
 
-**Result**: IOptionsConfigurator<TOptions>
+**Result**: [IOptionsConfigurator<TOptions>](#ioptionsconfigurator)
 
-### validate((TOptions) => ValidationResult)
+### validate((TOptions) => [ValidationResult](#validationresult))
 Registers a validator for the options. If a configuration validation is failed `InvalidConfigurationError` is thrown.
 
 **Parameters**:
 
-| Parameter | Type                           | Description                                 |
-| --------- | ------------------------------ | ------------------------------------------- |
-| validator | (TOptions) => ValidationResult | Lambda function for validating the options. |
+| Parameter | Type                                                | Description                                 |
+| --------- | --------------------------------------------------- | ------------------------------------------- |
+| validator | (TOptions) => [ValidationResult](#validationresult) | Lambda function for validating the options. |
 
 ### validateDecorators()
 Registers built-in validators.
 
-**Result**: IOptionsConfigurator<TOptions>
+**Result**: [IOptionsConfigurator<TOptions>](#ioptionsconfigurator)
 
 ## OptionsBuilder<TOptions>
-Basic implementation of IOptionsConfigurator<TOptions> interface.
+Basic implementation of [IOptionsConfigurator<TOptions>](#ioptionsconfigurator) interface.
 
 # Types
 ## ValidationResult
@@ -68,17 +68,19 @@ Defines the result of a options validation.
 
 ### Methods
 #### static valid()
-Create a ValidationResult as valid result.
+Create a [ValidationResult](#validationresult) as valid result.
 
-**Result**: ValidationResult
+**Result**: [ValidationResult](#validationresult)
 
 #### station invalid(string)
-Create a ValidationResult as invalid result.
+Create a [ValidationResult](#validationresult) as invalid result.
 
 **Parameters**:
 | Parameters | Type   | Description         |
 | ---------- | ------ | ------------------- |
 | message    | string | Validation message. |
+
+**Result**: [ValidationResult](#validationresult)
 
 # Validators
 ## FormatValidator
